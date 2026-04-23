@@ -137,3 +137,11 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# n8n dev environment
+n8n-data/
+packages/*/dist/
+.env
+
+# Auto-generated docker-compose override
+docker-compose.override.yml

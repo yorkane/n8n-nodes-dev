@@ -1,0 +1,17 @@
+{
+  "name": "n8n-nodes-dev",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bash scripts/dev.sh",
+    "build": "npm run build --workspaces",
+    "build:fast": "npm run build:fast --workspaces",
+    "build:watch": "npm run build:watch --workspaces",
+    "gen-volumes": "bash scripts/gen-volumes.sh",
+    "publish:all": "bash scripts/publish-all.sh",
+    "restart": "bash scripts/restart-n8n.sh",
+    "lint": "npm run lint --workspaces"
+  }
+}

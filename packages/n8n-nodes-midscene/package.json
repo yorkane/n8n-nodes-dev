@@ -1,0 +1,44 @@
+{
+  "name": "n8n-nodes-midscene",
+  "version": "0.2.1",
+  "description": "n8n nodes for Midscene AI automation (Web/PC/Android/Playwright)",
+  "license": "MIT",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/MidsceneWeb/MidsceneWeb.node.js",
+      "dist/nodes/MidscenePC/MidscenePC.node.js",
+      "dist/nodes/MidsceneAndroid/MidsceneAndroid.node.js",
+      "dist/nodes/MidscenePlaywright/MidscenePlaywright.node.js"
+    ],
+    "credentials": []
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:fast": "node esbuild.config.mjs",
+    "build:watch": "node esbuild.config.mjs --watch"
+  },
+  "files": [
+    "dist",
+    "node_modules/@playwright"
+  ],
+  "peerDependencies": {
+    "n8n-core": "*",
+    "n8n-workflow": "*"
+  },
+  "dependencies": {
+    "playwright-core": "^1.52.0"
+  },
+  "devDependencies": {
+    "@midscene/core": "latest",
+    "dotenv": "^16.4.5",
+    "esbuild": "^0.25.0",
+    "glob": "^11.0.0",
+    "js-yaml": "^4.1.0",
+    "socket.io-client": "^4.8.1",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Playwright-themed icon: browser window with play button, purple/blue color -->
+  <rect x="4" y="8" width="56" height="48" rx="6" fill="#7C3AED" opacity="0.15"/>
+  <rect x="4" y="8" width="56" height="48" rx="6" stroke="#7C3AED" stroke-width="2.5"/>
+  <!-- Browser title bar -->
+  <line x1="4" y1="20" x2="60" y2="20" stroke="#7C3AED" stroke-width="2"/>
+  <!-- Dots -->
+  <circle cx="12" cy="14" r="2" fill="#EF4444"/>
+  <circle cx="19" cy="14" r="2" fill="#F59E0B"/>
+  <circle cx="26" cy="14" r="2" fill="#10B981"/>
+  <!-- Play triangle -->
+  <path d="M24 30 L44 40 L24 50Z" fill="#7C3AED"/>
+  <!-- CDP connection arcs -->
+  <path d="M48 28 Q54 34 48 40" stroke="#A78BFA" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M51 26 Q58 34 51 42" stroke="#C4B5FD" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

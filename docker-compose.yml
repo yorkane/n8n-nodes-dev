@@ -1,0 +1,31 @@
+services:
+  n8n:
+    image: ghcr.io/deluxebear/n8n:chs
+    container_name: n8n-dev
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_DEFAULT_LOCALE=zh-CN
+      - GENERIC_TIMEZONE=Asia/Shanghai
+      - TZ=Asia/Shanghai
+      - N8N_LOG_LEVEL=info
+      - N8N_SECURE_COOKIE=false
+      - NODE_ENV=development
+      - N8N_ENTERPRISE_MOCK=true
+    volumes:
+      # 持久化 n8n 数据 (SQLite DB, credentials, etc.)
+      - ./n8n-data:/home/node/.n8n
+      # 挂载宿主机字体库解决网页或截图的中文乱码问题
+      - /usr/share/fonts:/usr/share/fonts:ro
+      # node 包挂载由 docker-compose.override.yml 自动生成
+      # 运行 npm run gen-volumes 或 bash scripts/gen-volumes.sh
+    networks:
+      - n8n-net
+
+networks:
+  n8n-net:
+    driver: bridge
+
+
+# docker exec -it n8n-dev npm install n8n-nodes-midscene@latest --registry https://npm.ai-t.wtvdev.com

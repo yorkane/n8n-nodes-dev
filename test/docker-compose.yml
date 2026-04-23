@@ -1,0 +1,37 @@
+# ============================================================
+# 测试环境 - 从 Verdaccio 安装 Midscene 节点
+# 与主开发环境隔离，使用不同端口和容器名
+# ============================================================
+services:
+  n8n-test:
+    image: ghcr.io/deluxebear/n8n:chs
+    container_name: n8n-test
+    restart: "no"
+    ports:
+      - "5679:5678"
+    environment:
+      - N8N_DEFAULT_LOCALE=zh-CN
+      - GENERIC_TIMEZONE=Asia/Shanghai
+      - TZ=Asia/Shanghai
+      - N8N_LOG_LEVEL=info
+      - N8N_SECURE_COOKIE=false
+      - NODE_ENV=production
+      - VERDACCIO_URL=https://npm.ai-t.wtvdev.com
+    entrypoint: ["/bin/sh", "/opt/install-nodes.sh"]
+    volumes:
+      # 独立的数据目录，不与开发环境冲突
+      - n8n-test-data:/home/node/.n8n
+      # 安装脚本
+      - ./install-nodes.sh:/opt/install-nodes.sh:ro
+      # 挂载宿主机字体库
+      - /usr/share/fonts:/usr/share/fonts:ro
+    networks:
+      - n8n-nodes-dev_n8n-net
+
+networks:
+  # 加入主开发环境的网络，直接访问 Verdaccio
+  n8n-nodes-dev_n8n-net:
+    external: true
+
+volumes:
+  n8n-test-data:
